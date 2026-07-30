@@ -25,6 +25,18 @@ For game crash when audio devices are disconnected:
 - 0008-faudio-xaudio2-Partially-rewrite-asserts-to-error-ha.patch
 - 0009-mmdevapi-faudio-xaudio2-Reorganize-create-thread-for.patch
 
+For game crash on startup with PortAudio, such as Black Desert Online:
+
+- 0012-setupapi-Fail-SetupDiGetDeviceInterfaceAlias-instead.patch
+
+`SetupDiGetDeviceInterfaceAlias()` was an unimplemented stub, and calling one
+of those aborts the process.
+PortAudio's WDM/KS backend calls it for every `KSCATEGORY_AUDIO` interface, so
+the fake usb audio entries created by 0003 were enough to kill the game on
+startup.
+It now reports that no alias exists, which makes PortAudio find no WDM/KS
+devices and fall back to WASAPI or WMME.
+
 For hotplugged audio devices:
 
 - 0010-winepulse-mmdevapi-Add-support-for-hotplugged-audio-.patch
@@ -38,6 +50,7 @@ If you are patching on top of wine-staging, the following patch need to be exclu
 
 Change log:
 
+- 2026-07-30 Stop SetupDiGetDeviceInterfaceAlias from aborting games that use PortAudio, such as Black Desert Online
 - 2026-06-24 Rebase to Proton 11
 - 2025-12-29 Full name for DualSense Wireless Controller, fix Helldivers 2 haptic support
 - 2025-12-27 Fix possible hang on error path when initializing mmdevapi
