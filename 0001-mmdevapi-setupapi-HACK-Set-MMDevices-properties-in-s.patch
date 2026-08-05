@@ -63,7 +63,7 @@ index 7fd518de0f6..adf2624a674 100644
 -    if (FAILED(params.result))
 +    if (FAILED(params.result)) {
          CoTaskMemFree(params.buffer);
-+        PropVariantInit(&pv);
++        PropVariantInit(pv);
 +    } else {
 +        MMDevice_SetPropValue(id, flow, prop, pv);
 +    }

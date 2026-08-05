@@ -50,7 +50,8 @@ If you are patching on top of wine-staging, the following patch need to be exclu
 
 Change log:
 
-- 2026-07-30 Stop SetupDiGetDeviceInterfaceAlias from aborting games that use PortAudio, such as Black Desert Online
+- 2026-08-04 Fix wrong address-of operator in 0001 patch. (Thanks GloriousEggroll!)
+- 2026-07-30 Stop SetupDiGetDeviceInterfaceAlias from aborting games that use PortAudio, such as Black Desert Online (Thanks Fabian Wosar!)
 - 2026-06-24 Rebase to Proton 11
 - 2025-12-29 Full name for DualSense Wireless Controller, fix Helldivers 2 haptic support
 - 2025-12-27 Fix possible hang on error path when initializing mmdevapi
